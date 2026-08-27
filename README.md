@@ -19,7 +19,7 @@
 
 ## 📖 О программе
 
-**Camp Forest Green RPC** — это программа для отображения статуса **"В игре"** в Discord с Rich Presence.
+**Camp Forest Green RPC** - это программа для отображения статуса **"В игре"** в Discord с Rich Presence.
 
 Программа работает в фоновом режиме через системный трей, автоматически отслеживает запуск и закрытие игры, показывает время в игре и состояние (в игре / свёрнуто).
 
@@ -44,3 +44,22 @@
 ## 🎯 Скриншоты
 
 ### Трей (при наведении)
+<img width="295" height="100" alt="image" src="https://github.com/user-attachments/assets/a3660b5a-b317-4f89-9be7-2a0098c744f1" />
+
+### Контекстное меню(ПКМ)
+<img width="290" height="208" alt="image" src="https://github.com/user-attachments/assets/3b0a2363-c2f4-4f42-bd6f-a795784a70c0" />
+
+### Окно настройки APP ID для Discord
+### (оч минималистичное)
+<img width="415" height="186" alt="image" src="https://github.com/user-attachments/assets/33f264ac-709a-470c-8835-d04bbada507c" />
+
+### Уведомления:
+<img width="246" height="175" alt="image" src="https://github.com/user-attachments/assets/0c90c1e4-a224-4a04-9e17-ac2f88e20068" />
+(при включении игры я не успел сделать скриншот но оно появится)
+
+### 📥 Установка
+Простой способ:
+- Скачайте CFG RPC.exe из релизов
+- Запустите файл
+- Иконка появится в трее
+- Запустите игру - статус появится в Discord
