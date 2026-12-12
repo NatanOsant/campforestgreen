@@ -32,6 +32,9 @@ GAME_PROCESSES = ["SummerCamp-Win64-Shipping.exe", "SummerCamp.exe"]
 rpc = None
 start_time = None
 last_status = None
+last_update_time = 0
+# Как часто переотправлять статус (keepalive и восстановление после reconnect)
+KEEPALIVE_INTERVAL = 30
 running = True
 game_detected = False
 tray_icon = None
@@ -700,7 +703,7 @@ def _gui_loop():
 
 def monitor_loop():
     """Основной цикл мониторинга игры"""
-    global game_detected, start_time, last_status, rpc, rpc_connected, game_focused, game_notified
+    global game_detected, start_time, last_status, last_update_time, rpc, rpc_connected, game_focused, game_notified
     
     show_startup_notification()
     refresh_menu()
@@ -731,10 +734,15 @@ def monitor_loop():
                 # Переподключаемся, если Discord закрыли/перезапустили
                 if not rpc_connected:
                     ensure_rpc()
+                    last_status = None
                 
-                if current_status != last_status and rpc_connected:
+                # Статус шлём при смене и периодически (keepalive + восстановление
+                # после переподключения, чтобы Discord не остался без активности)
+                now = time.time()
+                if rpc_connected and (current_status != last_status or now - last_update_time >= KEEPALIVE_INTERVAL):
                     if update_status(current_status, start_time):
                         last_status = current_status
+                        last_update_time = now
                 refresh_menu()
             
             elif not game_running and game_detected:
@@ -759,14 +767,20 @@ def acquire_single_instance():
     """Не даёт запустить две копии одновременно (иначе статусы дерутся)."""
     global _single_instance_file
     path = os.path.join(tempfile.gettempdir(), f"cfg-rpc-{os.getuid()}.lock")
+    # Режим "a": не обрезаем файл, пока не получили блокировку
+    f = None
     try:
-        f = open(path, "w")
+        f = open(path, "a")
         fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        f.seek(0)
+        f.truncate()
         f.write(str(os.getpid()))
         f.flush()
         _single_instance_file = f
         return True
     except (OSError, IOError):
+        if f is not None:
+            f.close()
         return False
 
 # ========== ЗАПУСК ==========
