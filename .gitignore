@@ -1,0 +1,9 @@
+venv/
+build/
+dist/
+*.spec
+appimage/*.AppDir/usr/bin/
+appimagetool-*.AppImage
+CFG-RPC-x86_64.AppImage
+__pycache__/
+*.pyc
