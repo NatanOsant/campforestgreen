@@ -176,14 +176,12 @@ def get_status_text():
     
     if not game_detected:
         return f"📡 RPC: {rpc_status}", "⏳ Ожидание игры..."
-    elif game_detected and rpc_connected and game_focused:
+    elif not rpc_connected:
+        return f"📡 RPC: {rpc_status}", f"🔴 Игра запущена, RPC ошибка! | {get_elapsed_time()}"
+    elif game_focused:
         return f"📡 RPC: {rpc_status}", f"🟢 В игре | {get_elapsed_time()}"
-    elif game_detected and rpc_connected and not game_focused:
-        return f"📡 RPC: {rpc_status}", f"🟡 Вне игры | {get_elapsed_time()}"
-    elif game_detected and not rpc_connected:
-        return f"📡 RPC: {rpc_status}", "🔴 Игра запущена, RPC ошибка!"
     else:
-        return f"📡 RPC: {rpc_status}", "⏳ Ожидание игры..."
+        return f"📡 RPC: {rpc_status}", f"🟡 Вне игры | {get_elapsed_time()}"
 
 def update_tray_title():
     """Обновляет заголовок иконки в трее (статус при наведении)"""
